@@ -1,0 +1,5 @@
+*.o
+bank_system
+accounts.dat
+transactions.dat
+*.pdf
