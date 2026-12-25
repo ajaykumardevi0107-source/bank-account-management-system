@@ -1,36 +1,37 @@
-# Bank Account Management System using Structures and Files
+# Bank Account Management System Using Structures and Files
 
 **Course:** 26GE005 – Problem Solving Using C (Mini Project)  
 **Institution:** Bannari Amman Institute of Technology, Sathyamangalam  
 **Course Faculty:** Dr. Ramya R, ASP / CSE  
 
----
+This C mini project implements a menu-driven **Bank Account Management System** using **structures**, **pointers**, **functions**, and **binary file handling**. Account records (`accounts.dat`) and transaction logs (`transactions.dat`) are stored persistently on disk.
 
-## Project Description
+## Project Objectives
 
-The **Bank Account Management System** is a modular, menu-driven C application that simulates core banking operations using **structures** and **binary file handling**. Account records (`accounts.dat`) and transaction logs (`transactions.dat`) are persisted on disk so that all balances and histories remain intact across program executions.
+- Model bank accounts and transactions cleanly using C `struct` and `typedef`.
+- Persist account records and transaction history across program runs using binary file operations (`fopen`, `fread`, `fwrite`, `fseek`, `fclose`).
+- Enforce banking validations including unique account numbers, positive amounts, and a minimum balance of **Rs. 500.00**.
+- Organize the code into modular files (`bank.h`, `main.c`, `bank_ops.c`, `file_ops.c`) so each operation can be tested independently.
 
-### Key Features
-- **Create New Account:** Supports Savings and Current accounts with duplicate account number validation and a minimum initial deposit of Rs. 500.00.
-- **Display All Accounts:** Lists all active accounts in a formatted table with total active count.
-- **Search Account by Number:** Looks up an account and prints a formatted summary using pointers to structures (`const Account *`).
-- **Deposit Money:** Validates positive deposit amounts, updates the binary record in-place via `fseek` + `fwrite`, and logs the transaction.
-- **Withdraw Money:** Enforces the Rs. 500.00 minimum balance rule before updating the account record.
-- **Transfer Funds:** Validates both source and destination accounts, prevents self-transfers, checks minimum balance, and logs both `TRANSFER_OUT` and `TRANSFER_IN` entries.
-- **View Transaction History:** Displays the complete audit trail (`OPEN`, `DEPOSIT`, `WITHDRAW`, `TRANSFER_IN`, `TRANSFER_OUT`, `CLOSE`) for any account.
-- **Close Account:** Performs logical account closure (`isActive = 0`) while preserving transaction history.
+## Menu
 
----
+| Choice | Operation | Choice | Operation |
+| --- | --- | --- | --- |
+| 1 | Create New Account | 6 | Transfer Funds |
+| 2 | Display All Accounts | 7 | View Transaction History |
+| 3 | Search Account by Number | 8 | Close Account |
+| 4 | Deposit Money | 9 | Exit |
+| 5 | Withdraw Money | | |
 
 ## File Structure
 
 ```text
 bank-account-management-system/
-├── bank.h              # Struct definitions (Account, Transaction) & function prototypes
-├── main.c              # Menu-driven interface & safe input validation helpers
-├── bank_ops.c          # Core banking operations (create, display, search, deposit, withdraw, transfer, history, close)
-├── file_ops.c          # Binary file I/O (fopen, fread, fwrite, fseek, fclose)
-├── Makefile            # Build configuration
+├── bank.h              # Struct definitions (Account, Transaction) & prototypes
+├── main.c              # Menu loop & safe input validation helpers
+├── bank_ops.c          # Core banking operations & balance rules
+├── file_ops.c          # Binary file I/O (accounts.dat & transactions.dat)
+├── Makefile            # Build automation
 ├── README.md           # Project documentation
 └── screenshots/        # Sample terminal output screenshots
     ├── 01_create_and_display.png
@@ -38,28 +39,23 @@ bank-account-management-system/
     └── 03_history_search_close.png
 ```
 
----
-
-## How to Compile and Run
+## Build and Run
 
 ### Using `gcc` directly
-```bash
+```sh
 gcc -Wall -Wextra -std=c11 main.c bank_ops.c file_ops.c -o bank_system
 ./bank_system
 ```
 
 ### Using `make`
-```bash
+```sh
 make
 ./bank_system
 ```
 
-To clean compiled binaries and data files:
-```bash
-make clean
-```
+## How Structures and Binary Files Work
 
----
+A `switch` statement inside a `do-while` loop dispatches each menu choice to its function in `bank_ops.c`. Account records are appended to `accounts.dat` with `fwrite`, searched via `fread`, and updated in-place using `fseek` + `fwrite`. Every deposit, withdrawal, transfer, open, and close event is also recorded in `transactions.dat`.
 
 ## Output Screenshots
 
@@ -72,12 +68,16 @@ make clean
 ### 3. Search Account, Transaction History & Close Account
 ![Search, History and Close](screenshots/03_history_search_close.png)
 
----
+## Future Enhancements
+
+- Add PIN-based user authentication for account operations.
+- Support automated monthly interest calculation for Savings accounts.
+- Export account statements to CSV or text files.
 
 ## Team Members
 
 | No. | Name of the Student | Register Number |
-| --- | ------------------- | --------------- |
-| 1   | Ajay Kumar M        | [Register No. 1] |
-| 2   | [Team Member 2]     | [Register No. 2] |
-| 3   | [Team Member 3]     | [Register No. 3] |
+| --- | --- | --- |
+| 1 | Ajay Kumar M | [Register No. 1] |
+| 2 | [Team Member 2] | [Register No. 2] |
+| 3 | [Team Member 3] | [Register No. 3] |
